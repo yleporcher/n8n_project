@@ -1,0 +1,21 @@
+{
+  "name": "n8n-project",
+  "version": "1.0.0",
+  "description": "Projet n8n avec Docker",
+  "packageManager": "pnpm@9.15.1",
+  "scripts": {
+    "start": "docker compose up -d",
+    "stop": "docker compose down",
+    "restart": "docker compose restart",
+    "logs": "docker compose logs -f n8n",
+    "logs:tail": "docker compose logs --tail=100 n8n",
+    "shell": "docker compose exec n8n sh",
+    "backup": "./scripts/backup.sh",
+    "backup:restore": "./scripts/restore.sh",
+    "status": "docker compose ps",
+    "pull": "docker compose pull",
+    "update": "pnpm run pull && pnpm run restart"
+  },
+  "keywords": ["n8n", "automation", "workflow"],
+  "license": "MIT"
+}
